@@ -234,12 +234,14 @@
         fetch("/other/tables/threets.tsv?v=" + Date.now())
             .then(function (r) { return r.text(); })
             .then(function (text) {
-                var lines = text.trim().split("\n").slice(1).reverse();
+                var lines = text.trim().split("\n").slice(1);
 
                 for (var i = 0; i < lines.length; i++) {
                     var cells = lines[i].split("\t");
-                    rows.push({ word: cells[0], translation: cells[1], notes: cells[2], date: cells[3].slice(0, 10) });
+                    rows.push({ word: cells[0], translation: cells[1], notes: cells[2], date: cells[3].slice(0, 10), timestamp: cells[3].trim() });
                 }
+
+                rows.sort(function (a, b) { return b.timestamp.localeCompare(a.timestamp); });
 
                 document.getElementById("q").addEventListener("input", render);
                 document.querySelectorAll("input[type=radio]").forEach(function (input) {
